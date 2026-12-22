@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Table — ITAS 3 — Sistem Desain Akademik</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body p-gutter-xl max-w-5xl mx-auto">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg text-light-primary mb-2" data-design-text-token="headline-lg">Table</h1>
+    <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+      Tabel data terstruktur untuk pengelolaan CRUD publikasi riset, direktori dosen, dan manajemen konten di Dashboard Admin.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-2" data-design-text-token="headline-md">standard</h2>
+    <p class="font-body text-body-sm text-light-on-surface-variant mb-6" data-design-text-token="body-sm">
+      Tabel baca standar untuk menampilkan ringkasan data akademik.
+    </p>
+    <div class="w-full overflow-x-auto">
+      <!-- COMPONENT: table-standard -->
+      <div
+        data-component-id="table-standard"
+        data-component-type="table"
+        data-component-variant="standard"
+        class="w-full border border-light-outline-variant rounded-md overflow-hidden bg-light-surface"
+      >
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+            <tr>
+              <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-light-on-surface-variant">
+                <span data-design-text-token="label-md">Judul Publikasi</span>
+              </th>
+              <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-light-on-surface-variant">
+                <span data-design-text-token="label-md">Peneliti</span>
+              </th>
+              <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-light-on-surface-variant">
+                <span data-design-text-token="label-md">Tahun</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-surface-container">
+            <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <td class="px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface">
+                <span data-design-text-token="body-md">Optimasi Jaringan Sensor IoT</span>
+              </td>
+              <td class="px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface-variant">
+                <span data-design-text-token="body-md">Dr. Ratna Dewi, M.T.</span>
+              </td>
+              <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+                <span data-design-text-token="mono-sm">2026</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-2" data-design-text-token="headline-md">interactive</h2>
+    <p class="font-body text-body-sm text-light-on-surface-variant mb-6" data-design-text-token="body-sm">
+      Tabel CRUD interaktif dengan kolom pengurutan, pencarian, dan tombol aksi baris di Dashboard Admin.
+    </p>
+    <div class="w-full overflow-x-auto">
+      <!-- COMPONENT: table-interactive -->
+      <div
+        data-component-id="table-interactive"
+        data-component-type="table"
+        data-component-variant="interactive"
+        class="w-full border border-light-outline-variant rounded-md overflow-hidden bg-light-surface"
+      >
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+            <tr>
+              <th scope="col" aria-sort="none" class="px-gutter-lg py-3 font-label text-label-md text-light-on-surface-variant">
+                <span data-design-text-token="label-md">Judul</span>
+              </th>
+              <th scope="col" aria-sort="ascending" class="px-gutter-lg py-3 font-label text-label-md text-light-primary">
+                <span data-design-text-token="label-md">Tahun</span>
+              </th>
+              <th scope="col" class="px-gutter-lg py-3 text-right font-label text-label-md text-light-on-surface-variant">
+                <span data-design-text-token="label-md">Aksi</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-surface-container">
+            <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <td class="px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface">
+                <span data-design-text-token="body-md">Model Prediksi Cuaca Ekstrem Berbasis GNN</span>
+              </td>
+              <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+                <span data-design-text-token="mono-sm">2026</span>
+              </td>
+              <td class="px-gutter-lg py-gutter-md text-right">
+                <span class="font-label text-label-md text-light-secondary" data-design-text-token="label-md">Edit / Hapus</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-2" data-design-text-token="headline-md">selectable</h2>
+    <p class="font-body text-body-sm text-light-on-surface-variant mb-6" data-design-text-token="body-sm">
+      Tabel dengan kotak centang untuk seleksi massal saat ekspor atau arsip data.
+    </p>
+    <div class="w-full overflow-x-auto">
+      <!-- COMPONENT: table-selectable -->
+      <div
+        data-component-id="table-selectable"
+        data-component-type="table"
+        data-component-variant="selectable"
+        class="w-full border border-light-outline-variant rounded-md overflow-hidden bg-light-surface"
+      >
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+            <tr>
+              <th scope="col" class="w-12 px-gutter-md py-3">
+                <input type="checkbox" aria-label="Pilih semua baris" class="rounded border-light-outline-variant text-light-primary focus:ring-accent">
+              </th>
+              <th scope="col" aria-sort="none" class="px-gutter-lg py-3 font-label text-label-md text-light-on-surface-variant">
+                <span data-design-text-token="label-md">Judul Publikasi</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-surface-container">
+            <tr aria-selected="true" class="bg-light-primary-container">
+              <td class="w-12 px-gutter-md py-gutter-md">
+                <input type="checkbox" checked aria-label="Pilih baris" class="rounded border-light-outline-variant text-light-primary focus:ring-accent">
+              </td>
+              <td class="px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface">
+                <span data-design-text-token="body-md">Sistem Deteksi Anomali Jaringan Kampus</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin Panel — Portal ITAS 3</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Sidebar Desktop -->
+    <aside id="admin-sidebar" class="hidden lg:flex lg:w-64 lg:flex-col lg:shrink-0 min-h-screen bg-light-primary text-light-on-primary border-r border-light-outline-variant justify-between">
+      <div class="p-gutter-lg flex flex-col gap-gutter-xl">
+        <a href="../beranda/Beranda.html" class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded bg-light-secondary text-light-on-secondary flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.75"/>
+              <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-24 12 12)" stroke="currentColor" stroke-width="1.75"/>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-primary leading-tight" data-design-text-token="title-md">ITAS 3 Admin</span>
+            <span class="font-label text-label-sm text-light-primary-container" data-design-text-token="label-sm">Panel Akademik</span>
+          </div>
+        </a>
+
+        <nav aria-label="Menu Admin" class="flex flex-col gap-gutter-xs">
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded bg-light-secondary text-light-on-secondary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-primary-container hover:bg-light-on-primary/10 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">newspaper</span>
+            <span data-design-text-token="label-lg">Berita &amp; Pengumuman</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-primary-container hover:bg-light-on-primary/10 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+            <span data-design-text-token="label-lg">Program Studi</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-primary-container hover:bg-light-on-primary/10 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">domain</span>
+            <span data-design-text-token="label-lg">Fasilitas</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-primary-container hover:bg-light-on-primary/10 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+            <span data-design-text-token="label-lg">Dosen / Peneliti</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-primary-container hover:bg-light-on-primary/10 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg">Publikasi &amp; Riset</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-primary-container hover:bg-light-on-primary/10 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">manage_accounts</span>
+            <span data-design-text-token="label-lg">Manajemen Pengguna</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-lg border-t border-light-on-primary/15">
+        <a href="../login-admin/LoginAdmin.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-primary-container hover:bg-light-on-primary/10 font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Bar -->
+      <header class="bg-light-surface border-b border-light-outline-variant px-gutter-md lg:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" id="sidebar-toggle" aria-label="Buka menu admin" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant text-light-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <h1 class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg">Dashboard Admin</h1>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="hidden sm:inline font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Admin Utama • LPPM ITAS 3</span>
+          <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-md" data-design-text-token="label-md">AD</div>
+        </div>
+      </header>
+
+      <!-- Mobile Drawer Menu -->
+      <div id="mobile-admin-nav" class="hidden lg:hidden bg-light-primary text-light-on-primary p-gutter-md border-b border-light-outline-variant">
+        <nav class="flex flex-col gap-gutter-xs" aria-label="Menu Admin Mobile">
+          <a href="#" class="px-3 py-2 rounded bg-light-secondary text-light-on-secondary font-label text-label-md" data-design-text-token="label-md">Dashboard</a>
+          <a href="#" class="px-3 py-2 rounded text-light-primary-container font-label text-label-md" data-design-text-token="label-md">Berita &amp; Pengumuman</a>
+          <a href="#" class="px-3 py-2 rounded text-light-primary-container font-label text-label-md" data-design-text-token="label-md">Publikasi &amp; Riset</a>
+          <a href="../login-admin/LoginAdmin.html" class="px-3 py-2 rounded text-light-primary-container font-label text-label-md" data-design-text-token="label-md">Logout</a>
+        </nav>
+      </div>
+
+      <main class="flex-1 p-gutter-md lg:p-gutter-xl flex flex-col gap-gutter-xl">
+
+        <!-- Stat Cards -->
+        <section aria-label="Ringkasan Statistik" class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-sm lg:gap-gutter-lg">
+          <div class="bg-light-surface border border-light-outline-variant rounded-md p-3 lg:p-gutter-lg flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Total Publikasi</span>
+              <span class="font-headline text-headline-md lg:text-headline-lg text-light-primary tabular-nums" data-design-text-token="headline-md">128</span>
+            </div>
+            <div class="w-10 h-10 rounded-md bg-accent-tint text-accent flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+            </div>
+          </div>
+
+          <div class="bg-light-surface border border-light-outline-variant rounded-md p-3 lg:p-gutter-lg flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Total Peneliti</span>
+              <span class="font-headline text-headline-md lg:text-headline-lg text-light-primary tabular-nums" data-design-text-token="headline-md">46</span>
+            </div>
+            <div class="w-10 h-10 rounded-md bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">groups</span>
+            </div>
+          </div>
+
+          <div class="bg-light-surface border border-light-outline-variant rounded-md p-3 lg:p-gutter-lg flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Total Berita</span>
+              <span class="font-headline text-headline-md lg:text-headline-lg text-light-primary tabular-nums" data-design-text-token="headline-md">34</span>
+            </div>
+            <div class="w-10 h-10 rounded-md bg-success-tint text-success flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">newspaper</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- CRUD Publikasi Section -->
+        <section class="bg-light-surface border border-light-outline-variant rounded-md flex flex-col">
+          <div class="p-gutter-lg border-b border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg">Manajemen Publikasi &amp; Riset</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Kelola daftar jurnal, prosiding, buku, dan HKI dosen ITAS 3.</p>
+            </div>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined text-title-md text-light-outline absolute left-3 pointer-events-none">search</span>
+                <input type="search" aria-label="Cari publikasi" placeholder="Cari publikasi..." class="w-full sm:w-64 rounded border border-light-outline-variant bg-light-surface pl-10 pr-3 py-2 font-body text-body-sm text-light-on-surface placeholder:text-light-outline focus:border-accent focus:ring-2 focus:ring-accent-tint">
+              </div>
+              <button
+                type="button"
+                data-component-id="button-with-icon"
+                data-component-type="button"
+                data-component-variant="with-icon"
+                class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-secondary transition-colors duration-state-change shrink-0"
+              >
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                <span data-design-text-token="label-lg">+ Tambah Publikasi</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="w-full overflow-x-auto" data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Judul</th>
+                  <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Peneliti</th>
+                  <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Jenis</th>
+                  <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Tahun</th>
+                  <th scope="col" class="px-gutter-lg py-3 text-right font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Aksi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-surface-container">
+                <tr class="hover:bg-light-surface-container-low">
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Optimasi Jaringan Sensor IoT Berdaya Rendah</td>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Dr. Ratna Dewi, M.T.</td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <span class="inline-flex px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Jurnal</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2026</td>
+                  <td class="px-gutter-lg py-gutter-md text-right">
+                    <div class="inline-flex items-center gap-gutter-xs">
+                      <button type="button" aria-label="Edit publikasi" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant text-light-on-surface-variant hover:text-light-primary">
+                        <span class="material-symbols-outlined text-title-md">edit</span>
+                      </button>
+                      <button type="button" aria-label="Hapus publikasi" data-component-id="button-icon-destructive" data-component-type="button" data-component-variant="destructive" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant text-light-error hover:bg-light-error-container">
+                        <span class="material-symbols-outlined text-title-md">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-light-surface-container-low">
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Deteksi Anomali Telemetri Satelit Nano</td>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Prof. Hendra Kusuma, Ph.D.</td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <span class="inline-flex px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Prosiding</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2026</td>
+                  <td class="px-gutter-lg py-gutter-md text-right">
+                    <div class="inline-flex items-center gap-gutter-xs">
+                      <button type="button" aria-label="Edit publikasi" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant text-light-on-surface-variant hover:text-light-primary">
+                        <span class="material-symbols-outlined text-title-md">edit</span>
+                      </button>
+                      <button type="button" aria-label="Hapus publikasi" data-component-id="button-icon-destructive" data-component-type="button" data-component-variant="destructive" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant text-light-error hover:bg-light-error-container">
+                        <span class="material-symbols-outlined text-title-md">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-light-surface-container-low">
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Sistem Kendali Inverter Hibrida Berbasis Prediksi</td>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Dr. Sari Kartika, M.Si.</td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <span class="inline-flex px-2.5 py-0.5 rounded-full bg-success-tint text-success font-label text-label-sm" data-design-text-token="label-sm">HKI</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2025</td>
+                  <td class="px-gutter-lg py-gutter-md text-right">
+                    <div class="inline-flex items-center gap-gutter-xs">
+                      <button type="button" aria-label="Edit publikasi" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant text-light-on-surface-variant hover:text-light-primary">
+                        <span class="material-symbols-outlined text-title-md">edit</span>
+                      </button>
+                      <button type="button" aria-label="Hapus publikasi" data-component-id="button-icon-destructive" data-component-type="button" data-component-variant="destructive" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant text-light-error hover:bg-light-error-container">
+                        <span class="material-symbols-outlined text-title-md">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const toggle = document.getElementById('sidebar-toggle');
+    const mobileNav = document.getElementById('mobile-admin-nav');
+    if (toggle && mobileNav) {
+      toggle.addEventListener('click', () => {
+        mobileNav.classList.toggle('hidden');
+      });
+    }
+  </script>
+</body>
+</html>

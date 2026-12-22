@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Publikasi — Portal ITAS 3</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Navbar (Shell Parity) -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+        <a href="../beranda/Beranda.html" class="flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded">
+          <div class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.75"/>
+              <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-24 12 12)" stroke="#38BDF8" stroke-width="1.75"/>
+              <circle cx="12" cy="12" r="2" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-primary leading-tight" data-design-text-token="title-md">ITAS 3</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Institut Teknologi Alam Semesta 3</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi utama" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="../beranda/Beranda.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1" data-design-text-token="label-lg">Beranda</a>
+          <a href="../berita-pengumuman/BeritaPengumuman.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1" data-design-text-token="label-lg">Berita</a>
+          <a href="../beranda/Beranda.html#program-studi" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1" data-design-text-token="label-lg">Program Studi</a>
+          <a href="../beranda/Beranda.html#fasilitas" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1" data-design-text-token="label-lg">Fasilitas</a>
+          <a href="../riset-publikasi/RisetPublikasi.html" class="font-label text-label-lg text-light-primary border-b-2 border-accent py-1" data-design-text-token="label-lg">Riset &amp; Publikasi</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../login-admin/LoginAdmin.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded border border-light-outline-variant bg-light-surface text-light-primary font-label text-label-lg hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+            <span data-design-text-token="label-lg">Masuk Admin</span>
+          </a>
+          <button type="button" id="mobile-menu-btn" aria-label="Buka menu navigasi" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface text-light-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto px-gutter-md lg:px-page-margin py-10 flex flex-col gap-gutter-lg">
+
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-gutter-xs font-body text-body-sm text-light-on-surface-variant">
+        <a href="../beranda/Beranda.html" class="hover:text-light-primary" data-design-text-token="body-sm">Beranda</a>
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_right</span>
+        <a href="../riset-publikasi/RisetPublikasi.html" class="hover:text-light-primary" data-design-text-token="body-sm">Riset &amp; Publikasi</a>
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_right</span>
+        <span class="text-light-primary font-label text-label-md" data-design-text-token="label-md">Detail</span>
+      </nav>
+
+      <!-- Main Detail Card -->
+      <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-xl">
+        <header class="flex flex-col gap-gutter-md border-b border-light-surface-container pb-gutter-lg">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md" data-design-text-token="label-md">Jurnal Internasional</span>
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">2026</span>
+          </div>
+          <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary text-balance" data-design-text-token="headline-lg">
+            Optimasi Jaringan Sensor IoT Berdaya Rendah untuk Pemantauan Kualitas Udara Perkotaan
+          </h1>
+        </header>
+
+        <!-- Author Info Card -->
+        <section aria-label="Informasi Penulis" class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <img src="../../images/lecturer_ratna.jpg" alt="Dr. Ratna Dewi, M.T." class="w-16 h-16 rounded-full object-cover border border-light-outline-variant shrink-0">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Dr. Ratna Dewi, M.T.</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Program Studi Teknologi Rekayasa IoT • NIDN 0418058602</p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">IoT &amp; Sensor</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Protokol LoRaWAN</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Abstract -->
+        <section class="flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg">Abstrak Lengkap</h2>
+          <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+            Pemantauan kualitas udara di kawasan urban padat memerlukan jaringan sensor nirkabel yang andal, hemat energi, dan mampu beroperasi secara kontinu dalam jangka waktu panjang. Penelitian ini merancang arsitektur node sensor berdaya rendah berbasis protokol LoRaWAN dengan mekanisme penjadwalan transmisi adaptif (Adaptive Duty-Cycle Scheduling) yang mempertimbangkan fluktuasi konsentrasi partikulat PM2.5 dan CO2 di lapangan.
+          </p>
+          <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+            Pengujian dilakukan pada 24 titik pengamatan di wilayah metropolitan Bandung selama enam bulan berturut-turut. Hasil evaluasi menunjukkan bahwa algoritma penjadwalan adaptif berhasil menurunkan konsumsi daya baterai hingga 38,4% dibandingkan skema transmisi periodik konvensional, sekaligus mempertahankan tingkat keberhasilan pengiriman paket (Packet Delivery Ratio) sebesar 97,6%.
+          </p>
+        </section>
+
+        <!-- Metadata -->
+        <section aria-label="Metadata Publikasi" class="p-gutter-lg rounded-md bg-light-surface-container-low border border-light-outline-variant grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-outline uppercase" data-design-text-token="label-sm">Nama Jurnal / Penerbit</span>
+            <span class="font-body text-body-md text-light-on-surface font-semibold" data-design-text-token="body-md">IEEE Internet of Things Journal, Vol. 13, No. 4</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-outline uppercase" data-design-text-token="label-sm">Tautan DOI</span>
+            <a href="https://doi.org/10.1109/JIOT.2026.3489120" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-mono text-mono-sm text-light-secondary hover:underline">
+              <span data-design-text-token="mono-sm">10.1109/JIOT.2026.3489120</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Actions -->
+        <footer class="pt-gutter-md border-t border-light-surface-container flex items-center justify-between gap-gutter-md">
+          <a
+            href="../riset-publikasi/RisetPublikasi.html"
+            data-component-id="button-secondary"
+            data-component-type="button"
+            data-component-variant="secondary"
+            class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded border border-light-outline-variant bg-light-surface text-light-primary font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg">Kembali ke Daftar</span>
+          </a>
+        </footer>
+      </article>
+
+    </main>
+
+    <!-- Footer (Shell Parity) -->
+    <footer class="bg-light-primary text-light-on-primary border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-8 flex flex-col sm:flex-row items-center justify-between gap-gutter-sm font-body text-body-sm text-light-primary-container">
+        <span data-design-text-token="body-sm">© 2026 Institut Teknologi Alam Semesta 3. Hak cipta dilindungi undang-undang.</span>
+        <span data-design-text-token="body-sm">Jl. Observatorium Raya No. 88, Bandung • humas@itas3.ac.id</span>
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>

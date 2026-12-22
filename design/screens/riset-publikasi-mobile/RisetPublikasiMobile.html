@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riset &amp; Publikasi Dosen — Portal ITAS 3</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Navbar (Shell Parity) -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+        <a href="../beranda/Beranda.html" class="flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded">
+          <div class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.75"/>
+              <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-24 12 12)" stroke="#38BDF8" stroke-width="1.75"/>
+              <circle cx="12" cy="12" r="2" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-primary leading-tight" data-design-text-token="title-md">ITAS 3</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Institut Teknologi Alam Semesta 3</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi utama" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="../beranda/Beranda.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change py-1" data-design-text-token="label-lg">Beranda</a>
+          <a href="../berita-pengumuman/BeritaPengumuman.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change py-1" data-design-text-token="label-lg">Berita</a>
+          <a href="../beranda/Beranda.html#program-studi" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change py-1" data-design-text-token="label-lg">Program Studi</a>
+          <a href="../beranda/Beranda.html#fasilitas" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change py-1" data-design-text-token="label-lg">Fasilitas</a>
+          <a href="../riset-publikasi/RisetPublikasi.html" class="font-label text-label-lg text-light-primary border-b-2 border-accent py-1" data-design-text-token="label-lg">Riset &amp; Publikasi</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a
+            href="../login-admin/LoginAdmin.html"
+            data-component-id="button-secondary"
+            data-component-type="button"
+            data-component-variant="secondary"
+            class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded border border-light-outline-variant bg-light-surface text-light-primary font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+            <span data-design-text-token="label-lg">Masuk Admin</span>
+          </a>
+          <button type="button" id="mobile-menu-btn" aria-label="Buka menu navigasi" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface text-light-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+      <div id="mobile-menu" class="hidden lg:hidden border-t border-light-outline-variant bg-light-surface px-gutter-md py-gutter-md">
+        <nav class="flex flex-col gap-gutter-sm" aria-label="Navigasi mobile">
+          <a href="../beranda/Beranda.html" class="px-3 py-2 rounded text-light-on-surface-variant font-label text-label-lg" data-design-text-token="label-lg">Beranda</a>
+          <a href="../berita-pengumuman/BeritaPengumuman.html" class="px-3 py-2 rounded text-light-on-surface-variant font-label text-label-lg" data-design-text-token="label-lg">Berita</a>
+          <a href="../riset-publikasi/RisetPublikasi.html" class="px-3 py-2 rounded bg-light-primary-container text-light-primary font-label text-label-lg" data-design-text-token="label-lg">Riset &amp; Publikasi</a>
+          <a href="../login-admin/LoginAdmin.html" class="mt-2 inline-flex items-center justify-center px-gutter-md py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg" data-design-text-token="label-lg">Masuk Admin</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Header & Search Bar -->
+      <section class="bg-light-surface border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-10 flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-secondary" data-design-text-token="label-md">Repositori Karya Ilmiah</span>
+            <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary" data-design-text-token="headline-lg">Riset &amp; Publikasi Dosen</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-prose" data-design-text-token="body-md">
+              Telusuri artikel jurnal, prosiding konferensi, buku ajar, hak kekayaan intelektual, serta profil peneliti Institut Teknologi Alam Semesta 3.
+            </p>
+          </div>
+
+          <form class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant grid grid-cols-2 lg:grid-cols-12 gap-gutter-sm lg:gap-gutter-md items-center">
+            <div class="col-span-2 lg:col-span-6 relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-title-md text-light-outline absolute left-3.5 pointer-events-none">search</span>
+              <input
+                type="search"
+                aria-label="Cari judul riset, nama dosen, atau kata kunci"
+                placeholder="Cari judul riset, nama dosen..."
+                class="w-full rounded border border-light-outline-variant bg-light-surface pl-11 pr-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-accent focus:ring-2 focus:ring-accent-tint focus:outline-none"
+              >
+            </div>
+            <div class="col-span-1 lg:col-span-2">
+              <select aria-label="Tahun Terbit" class="w-full rounded border border-light-outline-variant bg-light-surface px-2.5 py-2.5 font-body text-body-sm lg:text-body-md text-light-on-surface focus:border-accent focus:ring-2 focus:ring-accent-tint">
+                <option value="">Tahun Terbit</option>
+                <option value="2026">2026</option>
+                <option value="2025">2025</option>
+                <option value="2024">2024</option>
+                <option value="2023">2023</option>
+              </select>
+            </div>
+            <div class="col-span-1 lg:col-span-2">
+              <select aria-label="Jenis Publikasi" class="w-full rounded border border-light-outline-variant bg-light-surface px-2.5 py-2.5 font-body text-body-sm lg:text-body-md text-light-on-surface focus:border-accent focus:ring-2 focus:ring-accent-tint">
+                <option value="semua">Semua Jenis</option>
+                <option value="jurnal">Jurnal</option>
+                <option value="prosiding">Prosiding</option>
+                <option value="buku">Buku</option>
+                <option value="hki">HKI</option>
+              </select>
+            </div>
+            <div class="col-span-2 lg:col-span-2">
+              <button
+                type="button"
+                data-component-id="button-primary"
+                data-component-type="button"
+                data-component-variant="primary"
+                class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-secondary transition-colors duration-state-change"
+              >
+                <span data-design-text-token="label-lg">Cari</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Tabs & Content -->
+      <section class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-8 flex flex-col gap-gutter-lg">
+
+        <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <div role="tablist" aria-label="Tampilan Riset" class="inline-flex w-full sm:w-fit items-center p-1 rounded bg-light-surface-container border border-light-outline-variant gap-gutter-xs">
+              <button
+                role="tab"
+                id="tab-publikasi"
+                aria-selected="true"
+                aria-controls="panel-publikasi"
+                tabindex="0"
+                class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-sm bg-light-surface text-light-primary shadow-sm font-label text-label-md lg:text-label-lg transition-colors duration-state-change"
+              >
+                <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">article</span>
+                <span data-design-text-token="label-md">Daftar Publikasi</span>
+              </button>
+              <button
+                role="tab"
+                id="tab-peneliti"
+                aria-selected="false"
+                aria-controls="panel-peneliti"
+                tabindex="-1"
+                class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-sm text-light-on-surface-variant hover:text-light-primary font-label text-label-md lg:text-label-lg transition-colors duration-state-change"
+              >
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+                <span data-design-text-token="label-md">Direktori Dosen</span>
+              </button>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">
+              Menampilkan 4 dari 128 publikasi terdaftar
+            </p>
+          </div>
+
+          <!-- Panel 1: Daftar Publikasi (2 per row on mobile) -->
+          <div role="tabpanel" id="panel-publikasi" aria-labelledby="tab-publikasi" tabindex="0" class="flex flex-col gap-gutter-lg">
+            <div class="grid grid-cols-2 gap-gutter-sm lg:gap-gutter-md items-stretch">
+              <!-- Pub Card 1 -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface border border-light-outline-variant rounded-md p-3 lg:p-gutter-lg flex flex-col justify-between gap-gutter-sm hover:border-accent transition-colors duration-state-change">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex flex-wrap items-center justify-between gap-1">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Jurnal</span>
+                    <span class="font-mono text-mono-sm text-light-outline tabular-nums" data-design-text-token="mono-sm">2026</span>
+                  </div>
+                  <h2 class="font-headline text-title-md lg:text-title-lg text-light-on-surface line-clamp-3" data-design-text-token="title-md">
+                    Optimasi Jaringan Sensor IoT Berdaya Rendah untuk Kualitas Udara
+                  </h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant line-clamp-2" data-design-text-token="body-sm">
+                    Arsitektur node sensor LoRaWAN adaptif yang menekan konsumsi daya hingga 38%.
+                  </p>
+                </div>
+                <div class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-light-surface-container">
+                  <div class="flex items-center gap-1.5">
+                    <img src="../../images/lecturer_ratna.jpg" alt="Dr. Ratna Dewi, M.T." class="w-6 h-6 rounded-full object-cover border border-light-outline-variant shrink-0">
+                    <span class="font-label text-label-sm text-light-on-surface truncate" data-design-text-token="label-sm">Dr. Ratna Dewi</span>
+                  </div>
+                  <a href="../detail-publikasi-mobile/DetailPublikasiMobile.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded border border-light-outline-variant bg-light-surface text-light-primary font-label text-label-md hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">
+                    <span data-design-text-token="label-md">Baca Detail</span>
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </article>
+
+              <!-- Pub Card 2 -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface border border-light-outline-variant rounded-md p-3 lg:p-gutter-lg flex flex-col justify-between gap-gutter-sm hover:border-accent transition-colors duration-state-change">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex flex-wrap items-center justify-between gap-1">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Prosiding</span>
+                    <span class="font-mono text-mono-sm text-light-outline tabular-nums" data-design-text-token="mono-sm">2026</span>
+                  </div>
+                  <h2 class="font-headline text-title-md lg:text-title-lg text-light-on-surface line-clamp-3" data-design-text-token="title-md">
+                    Deteksi Anomali Telemetri Satelit Nano Menggunakan Transformer Spasial
+                  </h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant line-clamp-2" data-design-text-token="body-sm">
+                    Deteksi dini gangguan subsistem daya satelit orbit rendah akurasi 0,94.
+                  </p>
+                </div>
+                <div class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-light-surface-container">
+                  <div class="flex items-center gap-1.5">
+                    <img src="../../images/lecturer_hendra.jpg" alt="Prof. Hendra Kusuma, Ph.D." class="w-6 h-6 rounded-full object-cover border border-light-outline-variant shrink-0">
+                    <span class="font-label text-label-sm text-light-on-surface truncate" data-design-text-token="label-sm">Prof. Hendra Kusuma</span>
+                  </div>
+                  <a href="../detail-publikasi-mobile/DetailPublikasiMobile.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded border border-light-outline-variant bg-light-surface text-light-primary font-label text-label-md hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">
+                    <span data-design-text-token="label-md">Baca Detail</span>
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </article>
+
+              <!-- Pub Card 3 -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface border border-light-outline-variant rounded-md p-3 lg:p-gutter-lg flex flex-col justify-between gap-gutter-sm hover:border-accent transition-colors duration-state-change">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex flex-wrap items-center justify-between gap-1">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-tint text-success font-label text-label-sm" data-design-text-token="label-sm">HKI</span>
+                    <span class="font-mono text-mono-sm text-light-outline tabular-nums" data-design-text-token="mono-sm">2025</span>
+                  </div>
+                  <h2 class="font-headline text-title-md lg:text-title-lg text-light-on-surface line-clamp-3" data-design-text-token="title-md">
+                    Sistem Kendali Inverter Hibrida Berbasis Prediksi Beban Cerdas
+                  </h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant line-clamp-2" data-design-text-token="body-sm">
+                    Paten sederhana pengendali distribusi daya surya &amp; baterai mikrogrid kampus.
+                  </p>
+                </div>
+                <div class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-light-surface-container">
+                  <div class="flex items-center gap-1.5">
+                    <img src="../../images/lecturer_sari.jpg" alt="Dr. Sari Kartika, M.Si." class="w-6 h-6 rounded-full object-cover border border-light-outline-variant shrink-0">
+                    <span class="font-label text-label-sm text-light-on-surface truncate" data-design-text-token="label-sm">Dr. Sari Kartika</span>
+                  </div>
+                  <a href="../detail-publikasi-mobile/DetailPublikasiMobile.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded border border-light-outline-variant bg-light-surface text-light-primary font-label text-label-md hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">
+                    <span data-design-text-token="label-md">Baca Detail</span>
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </article>
+
+              <!-- Pub Card 4 -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface border border-light-outline-variant rounded-md p-3 lg:p-gutter-lg flex flex-col justify-between gap-gutter-sm hover:border-accent transition-colors duration-state-change">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex flex-wrap items-center justify-between gap-1">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-warning-tint text-warning font-label text-label-sm" data-design-text-token="label-sm">Buku</span>
+                    <span class="font-mono text-mono-sm text-light-outline tabular-nums" data-design-text-token="mono-sm">2025</span>
+                  </div>
+                  <h2 class="font-headline text-title-md lg:text-title-lg text-light-on-surface line-clamp-3" data-design-text-token="title-md">
+                    Pengantar Komputasi Kuantum &amp; Algoritma Variasional Teknik
+                  </h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant line-clamp-2" data-design-text-token="body-sm">
+                    Buku referensi aljabar linear ruang Hilbert dan gerbang logika kuantum.
+                  </p>
+                </div>
+                <div class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-light-surface-container">
+                  <div class="flex items-center gap-1.5">
+                    <img src="../../images/lecturer_hendra.jpg" alt="Prof. Hendra Kusuma, Ph.D." class="w-6 h-6 rounded-full object-cover border border-light-outline-variant shrink-0">
+                    <span class="font-label text-label-sm text-light-on-surface truncate" data-design-text-token="label-sm">Prof. Hendra Kusuma</span>
+                  </div>
+                  <a href="../detail-publikasi-mobile/DetailPublikasiMobile.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded border border-light-outline-variant bg-light-surface text-light-primary font-label text-label-md hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">
+                    <span data-design-text-token="label-md">Baca Detail</span>
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </article>
+            </div>
+
+            <!-- Pagination -->
+            <nav aria-label="Paginasi publikasi" class="pt-gutter-xs flex items-center justify-center gap-gutter-xs">
+              <button type="button" class="px-3 py-2 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md" data-design-text-token="label-md">Sebelumnya</button>
+              <button type="button" aria-current="page" class="w-9 h-9 rounded bg-light-primary text-light-on-primary font-label text-label-md tabular-nums" data-design-text-token="label-md">1</button>
+              <button type="button" class="w-9 h-9 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container font-label text-label-md tabular-nums" data-design-text-token="label-md">2</button>
+              <button type="button" class="w-9 h-9 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container font-label text-label-md tabular-nums" data-design-text-token="label-md">3</button>
+              <button type="button" class="px-3 py-2 rounded border border-light-outline-variant bg-light-surface text-light-primary hover:bg-light-surface-container font-label text-label-md" data-design-text-token="label-md">Berikutnya</button>
+            </nav>
+          </div>
+
+          <!-- Panel 2: Direktori Dosen/Peneliti (2 per row on mobile) -->
+          <div role="tabpanel" id="panel-peneliti" aria-labelledby="tab-peneliti" tabindex="0" hidden class="grid grid-cols-2 lg:grid-cols-3 gap-gutter-sm lg:gap-gutter-lg items-stretch">
+            <!-- Lecturer 1 -->
+            <article class="bg-light-surface border border-light-outline-variant rounded-md p-3 lg:p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <img src="../../images/lecturer_ratna.jpg" alt="Dr. Ratna Dewi, M.T." class="w-12 h-12 rounded-full object-cover border border-light-outline-variant shrink-0">
+                <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Dr. Ratna Dewi, M.T.</h2>
+                <span class="font-mono text-mono-sm text-light-outline tabular-nums" data-design-text-token="mono-sm">NIDN: 0418058602</span>
+                <div class="flex flex-wrap gap-1 pt-1">
+                  <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">IoT &amp; Sensor</span>
+                </div>
+              </div>
+              <div class="pt-gutter-xs border-t border-light-surface-container flex items-center justify-between gap-1">
+                <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">24 Karya</span>
+                <a href="../detail-publikasi-mobile/DetailPublikasiMobile.html" class="font-label text-label-sm text-light-secondary hover:text-light-primary" data-design-text-token="label-sm">Lihat</a>
+              </div>
+            </article>
+
+            <!-- Lecturer 2 -->
+            <article class="bg-light-surface border border-light-outline-variant rounded-md p-3 lg:p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <img src="../../images/lecturer_hendra.jpg" alt="Prof. Hendra Kusuma, Ph.D." class="w-12 h-12 rounded-full object-cover border border-light-outline-variant shrink-0">
+                <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Prof. Hendra Kusuma</h2>
+                <span class="font-mono text-mono-sm text-light-outline tabular-nums" data-design-text-token="mono-sm">NIDN: 0012097501</span>
+                <div class="flex flex-wrap gap-1 pt-1">
+                  <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Kuantum</span>
+                </div>
+              </div>
+              <div class="pt-gutter-xs border-t border-light-surface-container flex items-center justify-between gap-1">
+                <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">41 Karya</span>
+                <a href="../detail-publikasi-mobile/DetailPublikasiMobile.html" class="font-label text-label-sm text-light-secondary hover:text-light-primary" data-design-text-token="label-sm">Lihat</a>
+              </div>
+            </article>
+
+            <!-- Lecturer 3 -->
+            <article class="bg-light-surface border border-light-outline-variant rounded-md p-3 lg:p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <img src="../../images/lecturer_sari.jpg" alt="Dr. Sari Kartika, M.Si." class="w-12 h-12 rounded-full object-cover border border-light-outline-variant shrink-0">
+                <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Dr. Sari Kartika, M.Si.</h2>
+                <span class="font-mono text-mono-sm text-light-outline tabular-nums" data-design-text-token="mono-sm">NIDN: 0403118804</span>
+                <div class="flex flex-wrap gap-1 pt-1">
+                  <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Energi Hijau</span>
+                </div>
+              </div>
+              <div class="pt-gutter-xs border-t border-light-surface-container flex items-center justify-between gap-1">
+                <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">19 Karya</span>
+                <a href="../detail-publikasi-mobile/DetailPublikasiMobile.html" class="font-label text-label-sm text-light-secondary hover:text-light-primary" data-design-text-token="label-sm">Lihat</a>
+              </div>
+            </article>
+
+            <!-- Lecturer 4 -->
+            <article class="bg-light-surface border border-light-outline-variant rounded-md p-3 lg:p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <img src="../../images/rektor_portrait.jpg" alt="Prof. Dr. Ir. Arif Budiman, M.Sc." class="w-12 h-12 rounded-full object-cover border border-light-outline-variant shrink-0">
+                <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Prof. Arif Budiman</h2>
+                <span class="font-mono text-mono-sm text-light-outline tabular-nums" data-design-text-token="mono-sm">NIDN: 0008046901</span>
+                <div class="flex flex-wrap gap-1 pt-1">
+                  <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Dirgantara</span>
+                </div>
+              </div>
+              <div class="pt-gutter-xs border-t border-light-surface-container flex items-center justify-between gap-1">
+                <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">36 Karya</span>
+                <a href="../detail-publikasi-mobile/DetailPublikasiMobile.html" class="font-label text-label-sm text-light-secondary hover:text-light-primary" data-design-text-token="label-sm">Lihat</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer (Shell Parity) -->
+    <footer class="bg-light-primary text-light-on-primary border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-12 grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+        <div class="md:col-span-5 flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded bg-light-secondary text-light-on-secondary flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.75"/>
+                <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-24 12 12)" stroke="currentColor" stroke-width="1.75"/>
+              </svg>
+            </div>
+            <span class="font-headline text-title-md text-light-on-primary" data-design-text-token="title-md">Institut Teknologi Alam Semesta 3</span>
+          </div>
+          <p class="font-body text-body-sm text-light-primary-container max-w-sm" data-design-text-token="body-sm">
+            Jl. Observatorium Raya No. 88, Kawasan Sains Terpadu, Bandung 40132, Jawa Barat, Indonesia.
+          </p>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-title-md text-light-on-primary" data-design-text-token="title-md">Tautan Cepat</h3>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-light-primary-container">
+            <li><a href="../beranda/Beranda.html" class="hover:text-light-on-primary" data-design-text-token="body-sm">Beranda</a></li>
+            <li><a href="../riset-publikasi/RisetPublikasi.html" class="hover:text-light-on-primary" data-design-text-token="body-sm">Riset &amp; Publikasi</a></li>
+            <li><a href="../berita-pengumuman/BeritaPengumuman.html" class="hover:text-light-on-primary" data-design-text-token="body-sm">Berita &amp; Pengumuman</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-title-md text-light-on-primary" data-design-text-token="title-md">Kontak Resmi</h3>
+          <p class="font-body text-body-sm text-light-primary-container" data-design-text-token="body-sm">Telepon: (022) 555-0388 • Email: humas@itas3.ac.id</p>
+        </div>
+      </div>
+      <div class="border-t border-light-on-primary/15">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-sm font-body text-body-sm text-light-primary-container">
+          <span data-design-text-token="body-sm">© 2026 Institut Teknologi Alam Semesta 3. Hak cipta dilindungi undang-undang.</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    if (btn && menu) {
+      btn.addEventListener('click', () => {
+        const isHidden = menu.classList.toggle('hidden');
+        btn.setAttribute('aria-expanded', String(!isHidden));
+      });
+    }
+
+    const tabs = document.querySelectorAll('[role="tab"]');
+    const panels = document.querySelectorAll('[role="tabpanel"]');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => {
+          t.setAttribute('aria-selected', 'false');
+          t.setAttribute('tabindex', '-1');
+          t.classList.remove('bg-light-surface', 'text-light-primary', 'shadow-sm');
+          t.classList.add('text-light-on-surface-variant');
+        });
+        panels.forEach(p => p.setAttribute('hidden', ''));
+        tab.setAttribute('aria-selected', 'true');
+        tab.setAttribute('tabindex', '0');
+        tab.classList.add('bg-light-surface', 'text-light-primary', 'shadow-sm');
+        tab.classList.remove('text-light-on-surface-variant');
+        const target = document.getElementById(tab.getAttribute('aria-controls'));
+        if (target) target.removeAttribute('hidden');
+      });
+    });
+  </script>
+</body>
+</html>

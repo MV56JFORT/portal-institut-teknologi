@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Input Field — ITAS 3 — Sistem Desain Akademik</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body p-gutter-xl max-w-5xl mx-auto">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg text-light-primary mb-2" data-design-text-token="headline-lg">Input Field</h1>
+    <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+      Kolom input teks, pencarian riset, email, dan kata sandi untuk portal publik maupun panel admin.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-2" data-design-text-token="headline-md">text</h2>
+    <p class="font-body text-body-sm text-light-on-surface-variant mb-6" data-design-text-token="body-sm">
+      Input teks standar dengan label di atas dan teks petunjuk opsional di bawah.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+      <!-- COMPONENT: input-field-text -->
+      <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+        <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Nama Lengkap Peneliti</span>
+        <input type="text" placeholder="Masukkan nama lengkap dan gelar" aria-describedby="input-field-text-1-hint" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-3 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-accent focus:ring-2 focus:ring-accent-tint focus:outline-none">
+        <span id="input-field-text-1-hint" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Sertakan gelar akademik sesuai pangkalan data kampus.</span>
+      </label>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-2" data-design-text-token="headline-md">with-icon</h2>
+    <p class="font-body text-body-sm text-light-on-surface-variant mb-6" data-design-text-token="body-sm">
+      Input dengan ikon di sisi kiri untuk pencarian publikasi, email login admin, dan filter tabel.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+      <!-- COMPONENT: input-field-icon -->
+      <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+        <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Email Institusi</span>
+        <div class="relative flex items-center">
+          <span aria-hidden="true" class="material-symbols-outlined text-title-md text-light-outline absolute left-3 pointer-events-none">mail</span>
+          <input type="email" placeholder="admin@itas3.ac.id" inputmode="email" class="w-full rounded border border-light-outline-variant bg-light-surface pl-10 pr-gutter-md py-3 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-accent focus:ring-2 focus:ring-accent-tint focus:outline-none">
+        </div>
+        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Gunakan alamat email resmi @itas3.ac.id</span>
+      </label>
+    </div>
+  </section>
+
+</body>
+</html>

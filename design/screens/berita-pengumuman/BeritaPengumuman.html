@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Berita &amp; Pengumuman — Portal ITAS 3</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Navbar (Shell Parity) -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+        <a href="../beranda/Beranda.html" class="flex items-center gap-3 rounded">
+          <div class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.75"/>
+              <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-24 12 12)" stroke="#38BDF8" stroke-width="1.75"/>
+              <circle cx="12" cy="12" r="2" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-primary leading-tight" data-design-text-token="title-md">ITAS 3</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Institut Teknologi Alam Semesta 3</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi utama" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="../beranda/Beranda.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1" data-design-text-token="label-lg">Beranda</a>
+          <a href="../berita-pengumuman/BeritaPengumuman.html" class="font-label text-label-lg text-light-primary border-b-2 border-accent py-1" data-design-text-token="label-lg">Berita</a>
+          <a href="../beranda/Beranda.html#program-studi" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1" data-design-text-token="label-lg">Program Studi</a>
+          <a href="../beranda/Beranda.html#fasilitas" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1" data-design-text-token="label-lg">Fasilitas</a>
+          <a href="../riset-publikasi/RisetPublikasi.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1" data-design-text-token="label-lg">Riset &amp; Publikasi</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../login-admin/LoginAdmin.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded border border-light-outline-variant bg-light-surface text-light-primary font-label text-label-lg hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+            <span data-design-text-token="label-lg">Masuk Admin</span>
+          </a>
+          <button type="button" id="mobile-menu-btn" aria-label="Buka menu navigasi" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface text-light-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <section class="bg-light-surface border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-10 flex flex-col gap-gutter-md">
+          <span class="font-label text-label-md text-light-secondary" data-design-text-token="label-md">Informasi Kampus</span>
+          <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary" data-design-text-token="headline-lg">Berita &amp; Pengumuman</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-prose" data-design-text-token="body-md">
+            Perkembangan terbaru kegiatan akademik, capaian riset mahasiswa dan dosen, serta pengumuman resmi Institut Teknologi Alam Semesta 3.
+          </p>
+        </div>
+      </section>
+
+      <section class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-10 flex flex-col gap-gutter-xl">
+        <!-- Filter Tabs -->
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+          <div role="tablist" aria-label="Kategori Artikel" class="flex items-center gap-gutter-lg border-b border-light-outline-variant">
+            <button role="tab" aria-selected="true" class="pb-3 border-b-2 border-accent text-light-primary font-label text-label-lg" data-filter="semua">
+              <span data-design-text-token="label-lg">Semua</span>
+            </button>
+            <button role="tab" aria-selected="false" class="pb-3 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-primary font-label text-label-lg" data-filter="berita">
+              <span data-design-text-token="label-lg">Berita</span>
+            </button>
+            <button role="tab" aria-selected="false" class="pb-3 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-primary font-label text-label-lg" data-filter="pengumuman">
+              <span data-design-text-token="label-lg">Pengumuman</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Article Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <a href="../detail-berita/DetailBerita.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-light-surface border border-light-outline-variant rounded-md overflow-hidden flex flex-col hover:border-accent transition-colors duration-state-change">
+            <img src="../../images/news_quantum_lab.jpg" alt="Laboratorium Komputasi Kuantum" class="w-full h-48 object-cover">
+            <div class="p-gutter-lg flex-1 flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Berita</span>
+                <span class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">18 Des 2026</span>
+              </div>
+              <h2 class="font-headline text-title-lg text-light-on-surface group-hover:text-light-secondary" data-design-text-token="title-lg">ITAS 3 Resmikan Klaster Komputasi Kuantum &amp; AI Generasi Baru</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Fasilitas riset baru mendukung simulasi molekuler dan pelatihan model bahasa ilmiah nasional.</p>
+            </div>
+          </a>
+
+          <a href="../detail-berita/DetailBerita.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-light-surface border border-light-outline-variant rounded-md overflow-hidden flex flex-col hover:border-accent transition-colors duration-state-change">
+            <img src="../../images/news_satellite_lab.jpg" alt="Uji Terbang Satelit Nano" class="w-full h-48 object-cover">
+            <div class="p-gutter-lg flex-1 flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Berita</span>
+                <span class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">12 Des 2026</span>
+              </div>
+              <h2 class="font-headline text-title-lg text-light-on-surface group-hover:text-light-secondary" data-design-text-token="title-lg">Tim Mahasiswa Dirgantara Lolos Uji Terbang Satelit Nano Nusantara</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Purwarupa CubeSat 2U karya mahasiswa S1 Teknik Dirgantara siap diluncurkan pada kuartal kedua.</p>
+            </div>
+          </a>
+
+          <a href="../detail-berita/DetailBerita.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-light-surface border border-light-outline-variant rounded-md overflow-hidden flex flex-col hover:border-accent transition-colors duration-state-change">
+            <img src="../../images/news_symposium.jpg" alt="Simposium Riset" class="w-full h-48 object-cover">
+            <div class="p-gutter-lg flex-1 flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-warning-tint text-warning font-label text-label-sm" data-design-text-token="label-sm">Pengumuman</span>
+                <span class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">05 Des 2026</span>
+              </div>
+              <h2 class="font-headline text-title-lg text-light-on-surface group-hover:text-light-secondary" data-design-text-token="title-lg">Pendaftaran Hibah Riset Internal Dosen Semester Genap 2026/2027 Dibuka</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Batas akhir pengunggahan proposal melalui sistem LPPM ditetapkan pada 20 Januari 2027.</p>
+            </div>
+          </a>
+        </div>
+
+        <!-- Pagination -->
+        <nav aria-label="Paginasi berita" class="pt-gutter-md flex items-center justify-center gap-gutter-xs">
+          <button type="button" class="px-3 py-2 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md" data-design-text-token="label-md">Sebelumnya</button>
+          <button type="button" aria-current="page" class="w-9 h-9 rounded bg-light-primary text-light-on-primary font-label text-label-md tabular-nums" data-design-text-token="label-md">1</button>
+          <button type="button" class="w-9 h-9 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-md tabular-nums" data-design-text-token="label-md">2</button>
+          <button type="button" class="px-3 py-2 rounded border border-light-outline-variant bg-light-surface text-light-primary font-label text-label-md" data-design-text-token="label-md">Berikutnya</button>
+        </nav>
+      </section>
+    </main>
+
+    <!-- Footer (Shell Parity) -->
+    <footer class="bg-light-primary text-light-on-primary border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-8 flex flex-col sm:flex-row items-center justify-between gap-gutter-sm font-body text-body-sm text-light-primary-container">
+        <span data-design-text-token="body-sm">© 2026 Institut Teknologi Alam Semesta 3. Hak cipta dilindungi undang-undang.</span>
+        <span data-design-text-token="body-sm">Jl. Observatorium Raya No. 88, Bandung • humas@itas3.ac.id</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

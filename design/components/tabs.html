@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tabs — ITAS 3 — Sistem Desain Akademik</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body p-gutter-xl max-w-5xl mx-auto">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg text-light-primary mb-2" data-design-text-token="headline-lg">Tabs</h1>
+    <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+      Navigasi tab untuk berpindah antara Daftar Publikasi dan Direktori Dosen/Peneliti, serta filter kategori Berita &amp; Pengumuman.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-2" data-design-text-token="headline-md">horizontal</h2>
+    <p class="font-body text-body-sm text-light-on-surface-variant mb-6" data-design-text-token="body-sm">
+      Tab horizontal bersih dengan indikator garis bawah aksen cyan untuk kategori berita dan filter konten.
+    </p>
+    <div class="w-full">
+      <!-- COMPONENT: tabs-horizontal -->
+      <div
+        data-component-id="tabs-horizontal"
+        data-component-type="tabs"
+        data-component-variant="horizontal"
+      >
+        <div role="tablist" aria-label="Kategori Berita" class="flex items-center gap-gutter-lg border-b border-light-outline-variant">
+          <button
+            role="tab"
+            id="tab-overview"
+            aria-selected="true"
+            aria-controls="panel-overview"
+            tabindex="0"
+            class="pb-3 border-b-2 border-accent text-light-primary font-label text-label-lg transition-colors duration-state-change"
+          >
+            <span data-design-text-token="label-lg">Semua</span>
+          </button>
+          <button
+            role="tab"
+            id="tab-activity"
+            aria-selected="false"
+            aria-controls="panel-activity"
+            tabindex="-1"
+            class="pb-3 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-primary font-label text-label-lg transition-colors duration-state-change"
+          >
+            <span data-design-text-token="label-lg">Berita</span>
+          </button>
+        </div>
+
+        <div
+          role="tabpanel"
+          id="panel-overview"
+          aria-labelledby="tab-overview"
+          tabindex="0"
+          class="pt-gutter-md font-body text-body-md text-light-on-surface-variant"
+        >
+          <span data-design-text-token="body-md">Menampilkan seluruh berita dan pengumuman terbaru kampus.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-2" data-design-text-token="headline-md">with-icon</h2>
+    <p class="font-body text-body-sm text-light-on-surface-variant mb-6" data-design-text-token="body-sm">
+      Tab dengan ikon untuk modul Riset &amp; Publikasi (Daftar Publikasi vs Direktori Dosen/Peneliti).
+    </p>
+    <div class="w-full">
+      <!-- COMPONENT: tabs-with-icon -->
+      <div
+        data-component-id="tabs-with-icon"
+        data-component-type="tabs"
+        data-component-variant="with-icon"
+      >
+        <div role="tablist" aria-label="Tampilan Riset" class="inline-flex items-center p-1 rounded bg-light-surface-container border border-light-outline-variant gap-gutter-xs">
+          <button
+            role="tab"
+            id="tab-charts"
+            aria-selected="true"
+            aria-controls="panel-charts"
+            tabindex="0"
+            class="inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-sm bg-light-surface text-light-primary shadow-sm font-label text-label-lg transition-colors duration-state-change"
+          >
+            <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">article</span>
+            <span data-design-text-token="label-lg">Daftar Publikasi</span>
+          </button>
+          <button
+            role="tab"
+            id="tab-table"
+            aria-selected="false"
+            aria-controls="panel-table"
+            tabindex="-1"
+            class="inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-sm text-light-on-surface-variant hover:text-light-primary font-label text-label-lg transition-colors duration-state-change"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+            <span data-design-text-token="label-lg">Direktori Peneliti</span>
+          </button>
+        </div>
+
+        <div
+          role="tabpanel"
+          id="panel-charts"
+          aria-labelledby="tab-charts"
+          tabindex="0"
+          class="pt-gutter-md font-body text-body-md text-light-on-surface-variant"
+        >
+          <span data-design-text-token="body-md">Daftar publikasi ilmiah dosen ITAS 3.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

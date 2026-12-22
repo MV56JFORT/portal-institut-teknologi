@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Admin — Portal ITAS 3</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+  <main class="min-h-screen flex flex-col items-center justify-center p-gutter-md lg:p-page-margin">
+    <div class="w-full max-w-md bg-light-surface border border-light-outline-variant rounded-lg p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+
+      <!-- Logo Institusi -->
+      <div class="flex flex-col items-center text-center gap-gutter-sm">
+        <div class="w-12 h-12 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.75"/>
+            <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-24 12 12)" stroke="#38BDF8" stroke-width="1.75"/>
+            <circle cx="12" cy="12" r="2" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">Portal Admin ITAS 3</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Masuk untuk mengelola publikasi riset, berita, dan data akademik.</p>
+        </div>
+      </div>
+
+      <!-- Form Login -->
+      <form class="flex flex-col gap-gutter-md" action="../dashboard-admin/DashboardAdmin.html">
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Email Institusi</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined text-title-md text-light-outline absolute left-3 pointer-events-none">mail</span>
+            <input type="email" required placeholder="admin@itas3.ac.id" inputmode="email" class="w-full rounded border border-light-outline-variant bg-light-surface pl-10 pr-gutter-md py-3 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-accent focus:ring-2 focus:ring-accent-tint focus:outline-none">
+          </div>
+        </label>
+
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs w-full">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Kata Sandi</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined text-title-md text-light-outline absolute left-3 pointer-events-none">lock</span>
+            <input type="password" required autocomplete="current-password" placeholder="••••••••" class="w-full rounded border border-light-outline-variant bg-light-surface pl-10 pr-gutter-md py-3 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-accent focus:ring-2 focus:ring-accent-tint focus:outline-none">
+          </div>
+        </label>
+
+        <button
+          type="submit"
+          data-component-id="button-primary"
+          data-component-type="button"
+          data-component-variant="primary"
+          class="mt-2 w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-secondary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          <span data-design-text-token="label-lg">Masuk</span>
+        </button>
+      </form>
+
+      <div class="pt-gutter-md border-t border-light-surface-container text-center">
+        <a href="../beranda/Beranda.html" class="inline-flex items-center gap-1.5 font-label text-label-md text-light-secondary hover:text-light-primary">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-md">Kembali ke Beranda Portal</span>
+        </a>
+      </div>
+
+    </div>
+  </main>
+</body>
+</html>
