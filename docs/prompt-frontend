@@ -1,0 +1,47 @@
+# Prompt Frontend — Halaman Publik Portal Institut Teknologi (Project #3)
+
+Baca `docs/PRD.md`, `AGENTS.md`, dan referensi desain di folder `design/`.
+Bangun seluruh **halaman publik** menggunakan **Laravel 13, Blade Templates, Tailwind CSS, dan Alpine.js** tanpa mengubah logika autentikasi/admin terlebih dahulu.
+
+## 1. Struktur Layout & Komponen Blade
+Buat layout utama dan komponen yang dapat digunakan ulang di `resources/views/`:
+- `layouts/app.blade.php` — Layout utama dengan `<title>` dinamis, pemuatan Vite (`@vite(['resources/css/app.css', 'resources/js/app.js'])`), Navbar, slot konten utama, dan Footer.
+- `components/navbar.blade.php` — Logo & nama institusi, menu navigasi (`Beranda`, `Berita`, `Program Studi`, `Fasilitas`, `Riset & Publikasi`), tombol `Masuk Admin`, serta **menu mobile (hamburger)** menggunakan **Alpine.js** (`x-data="{ open: false }"`).
+- `components/footer.blade.php` — Alamat kampus, kontak, tautan cepat, dan hak cipta.
+
+## 2. Desain Visual & Responsivitas
+- Ikuti palet warna dari `docs/prompt-desain.md` (`#0F2942` sebagai warna primer navy, `#0284C7` sebagai aksen biru/cyan, `#FFFFFF` dan `#F8FAFC` untuk latar).
+- Pastikan tampilan **rapi, proporsional, dan tanpa horizontal scroll** pada lebar layar **360 px (mobile)** dan **1366 px (desktop)**.
+- Gunakan font sans-serif modern (Inter atau Plus Jakarta Sans).
+
+## 3. Daftar Halaman Publik yang Harus Dibuat
+1. **Beranda (`/`)** — `resources/views/home.blade.php`
+   - **Hero Section:** Headline utama, subjudul singkat, CTA "Jelajahi Riset & Publikasi" (`/riset`) dan "Lihat Program Studi" (`/program-studi`).
+   - **Sambutan Rektor:** Layout 2 kolom (responsif menjadi 1 kolom di mobile).
+   - **Sorotan Riset & Publikasi Terbaru:** Grid 3 kartu publikasi terbaru (badge jenis: Jurnal/Prosiding/Buku/HKI, judul, nama dosen peneliti, tahun) + tautan "Lihat Semua Publikasi".
+   - **Berita & Pengumuman Terbaru:** Grid 3 kolom kartu artikel (thumbnail, kategori, tanggal, judul).
+   - **Visi & Misi:** Bagian ringkas dengan ikon.
+   - **Program Studi & Fasilitas:** Ringkasan kartu prodi dan sorotan fasilitas kampus.
+
+2. **Daftar & Pencarian Riset & Publikasi (`/riset`)** — `resources/views/research/index.blade.php` *(Modul Khusus)*
+   - **Form Pencarian & Filter:** Input teks pencarian (`q` untuk judul/nama dosen/abstrak), dropdown `tahun`, dropdown `jenis` (`jurnal`, `prosiding`, `buku`, `hki`), dan tombol "Cari".
+   - **Tab Interaktif (Alpine.js):** Toggle antara tab **"Daftar Publikasi"** dan tab **"Direktori Dosen/Peneliti"**.
+   - **Kartu Publikasi:** Horizontal/stacked card bersih berisi badge jenis, judul riset, nama dosen, nama jurnal/penerbit, tahun, ringkasan abstrak 2 baris (`line-clamp-2`), dan tombol "Baca Detail". Sertakan **paginasi Laravel (`$publications->links()`)**.
+   - **Direktori Peneliti:** Grid kartu dosen berisi foto/avatar, nama, NIDN, bidang keahlian (tags), dan jumlah publikasi.
+
+3. **Detail Publikasi (`/riset/{slug}`)** — `resources/views/research/show.blade.php`
+   - Breadcrumb (`Beranda > Riset & Publikasi > Detail`).
+   - Judul lengkap, badge jenis & tahun, kartu info penulis (foto, nama, bidang keahlian), abstrak lengkap, metadata (nama jurnal/penerbit, tautan DOI jika ada), dan tombol "Kembali ke Daftar".
+
+4. **Berita & Pengumuman (`/berita` dan `/berita/{slug}`)** — `resources/views/posts/`
+   - Tab/filter kategori (`Semua`, `Berita`, `Pengumuman`), grid kartu artikel, dan paginasi.
+   - Halaman detail artikel dengan gambar utama, kategori, tanggal terbit, dan isi artikel yang nyaman dibaca.
+
+5. **Program Studi (`/program-studi`) & Fasilitas (`/fasilitas`)**
+   - Grid kartu program studi (jenjang, nama, akreditasi, deskripsi).
+   - Grid kartu fasilitas kampus (foto, nama, deskripsi).
+
+## 4. Batasan & Data Sementara
+- Buat `PublicController` dengan route yang bersih (`home`, `posts.index`, `posts.show`, `programs.index`, `facilities.index`, `research.index`, `research.show`).
+- Jika tabel/seeder backend belum dibuat, siapkan controller agar siap menerima data dari Model Eloquent (`Post`, `StudyProgram`, `Facility`, `Researcher`, `Publication`) dan jangan hardcode HTML statis berulang di Blade.
+- Gunakan placeholder gambar yang rapi jika kolom gambar bernillanai `null`.
